@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<title>خطتي - دايت وتمرين</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2315803d'/%3E%3Ctext y='72' x='50' font-size='54' text-anchor='middle' fill='%23fde68a'%3E%F0%9F%92%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f1f6f2;--card:#fff;--ink:#15321f;--muted:#6b8474;--green:#15803d;--green2:#22c55e;--line:#e3ece6;--shadow:0 6px 20px rgba(21,128,61,.08)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;padding-bottom:88px}
+  .wrap{max-width:640px;margin:0 auto}
+  .hero{background:linear-gradient(150deg,#166534 0%,#15803d 55%,#22c55e 100%);color:#fff;padding:18px 18px 20px;border-radius:0 0 26px 26px;box-shadow:0 10px 26px rgba(21,128,61,.25);position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);top:-120px;left:-60px}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+  .greet{font-size:20px;font-weight:800}
+  .hdate{font-size:13px;opacity:.85;margin-top:2px}
+  .ring{position:relative;width:88px;height:88px;flex:0 0 88px}
+  .ring svg{width:88px;height:88px;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+  .ring .bg{stroke:rgba(255,255,255,.22)}
+  .ring .fg{stroke:#fde68a;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .6s ease}
+  .ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:17px;line-height:1.1}
+  .ring-label small{font-size:10px;font-weight:700;opacity:.85}
+  .hero-stats{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+  .hs{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 6px;text-align:center}
+  .hs b{display:block;font-size:17px;font-weight:800}
+  .hs span{font-size:11px;opacity:.9}
+  main{padding:16px 14px 8px}
+  .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 34px}
+  .card-head h2{font-size:16px;font-weight:800;margin:0;flex:1}
+  .hint{font-size:12px;color:var(--muted);margin:2px 0 0;font-weight:600}
+  .txt,textarea,input[type=number],input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:15px;color:var(--ink);background:#fbfdfc;outline:none}
+  .txt:focus,textarea:focus,input:focus{border-color:var(--green2);background:#fff}
+  textarea{resize:vertical;min-height:78px}
+  .btn{border:none;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px;font-weight:800;background:var(--green);color:#fff;cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#eaf5ee;color:var(--green)}
+  .btn.small{padding:8px 12px;font-size:13px;border-radius:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{border:1.5px solid var(--line);background:#fbfdfc;border-radius:20px;padding:7px 11px;font-family:inherit;font-size:13px;font-weight:700;color:#4b6b57;cursor:pointer}
+  .chip:active{background:#eaf5ee}
+  .bars{margin-top:10px}
+  .bar{height:12px;border-radius:8px;background:#eef2ef;overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#15803d);border-radius:8px;transition:width .4s}
+  .barlabel{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted)}
+  ul.list{list-style:none;margin:10px 0 0;padding:0}
+  ul.list li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  ul.list li:last-child{border-bottom:none}
+  ul.list .name{flex:1;font-size:14px;font-weight:700}
+  ul.list .val{font-size:13px;font-weight:800;color:var(--green);white-space:nowrap}
+  .del{border:none;background:transparent;color:#c0ccc4;font-size:16px;cursor:pointer;padding:2px 4px}
+  .empty{color:var(--muted);font-size:13px;font-weight:600;text-align:center;padding:10px 0}
+  .drops{display:flex;gap:6px;margin-top:8px}
+  .drop{flex:1;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fbfdfc;font-size:15px;cursor:pointer;color:#cbd5e1}
+  .drop.on{background:#e0f7fb;border-color:#06b6d4;color:#0891b2}
+  .wo{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fbfdfc}
+  .wo.on{border-color:var(--green2);background:#f2fbf5}
+  .wo h3{margin:0 0 4px;font-size:15px;font-weight:800}
+  .wo .ex{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;font-weight:700;color:#3f5c4a;cursor:pointer}
+  .tick{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);background:#fff;color:transparent;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:0 0 24px}
+  .tick.on{background:var(--green2);border-color:var(--green2);color:#fff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#f8fbf9;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .stat b{display:block;font-size:19px;font-weight:800;color:var(--green)}
+  .stat span{font-size:11px;color:var(--muted);font-weight:700}
+  nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(21,128,61,.07);z-index:20}
+  nav button{border:none;background:transparent;font-family:inherit;font-size:11px;font-weight:800;color:#9bb0a4;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px;border-radius:12px;cursor:pointer}
+  nav button i{font-style:normal;font-size:20px;line-height:1}
+  nav button.on{color:var(--green);background:#eaf5ee}
+  .toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(20px);background:#15321f;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:86%}
+  .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+  .foot{text-align:center;font-size:11px;color:#9bb0a4;padding:6px 0 18px;font-weight:600}
+  .row{display:flex;gap:8px;align-items:center}
+  .row .txt{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="greet" id="greet">أهلاً يا ياسين</div>
+        <div class="hdate" id="hdate"></div>
+      </div>
+      <div class="ring">
+        <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringFg" cx="50" cy="50" r="42"/></svg>
+        <div class="ring-label"><b id="kcalLeft">2000</b><small>سعرة باقية</small></div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><b id="hKcal">0</b><span>سعرة اتاكلت</span></div>
+      <div class="hs"><b id="hProt">0</b><span>جرام بروتين</span></div>
+      <div class="hs"><b id="hWater">0</b><span>أكواب مياه</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-today">
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#eaf5ee;color:#15803d">🍽️</span>
+          <div style="flex:1"><h2>قول أكلت إيه</h2><div class="hint">اكتب أو قول بالمايك، وهو يحسب لوحده</div></div>
+        </div>
+        <textarea id="say" placeholder="مثلاً: فطرت 2 بيضة ورغيف عيش وجبنة، والغدا فراخ ورز"></textarea>
+        <button class="btn" id="sayBtn" style="width:100%;margin-top:8px">سجّل الأكل</button>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#fef3c7;color:#b45309">📊</span>
+          <div style="flex:1"><h2>النهاردة</h2><div class="hint" id="todayHint">الهدف 2000 سعرة و150 جرام بروتين</div></div>
+        </div>
+        <div class="bars">
+          <div class="barlabel"><span>السعرات</span><span id="kcalTxt">0 / 2000</span></div>
+          <div class="bar"><i id="kcalBar" style="width:0%"></i></div>
+          <div class="barlabel" style="margin-top:10px"><span>البروتين</span><span id="protTxt">0 / 150 جم</span></div>
+          <div class="bar"><i id="protBar" style="width:0%"></i></div>
+        </div>
+        <div class="drops" id="drops"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#e0f2fe;color:#0369a1">⚖️</span>
+          <div style="flex:1"><h2>وزني النهاردة</h2><div class="hint">سجّل وزنك كل صبح</div></div>
+        </div>
+        <div class="row">
+          <input class="txt" id="wIn" type="number" inputmode="decimal" placeholder="مثلاً 82.5">
+          <button class="btn small" id="wSave">حفظ</button>
+        </div>
+        <div class="hint" id="wLast" style="margin-top:6px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#f3e8ff;color:#7e22ce">🧾</span>
+          <div style="flex:1"><h2>أكل النهاردة</h2><div class="hint">امسح أي حاجة اتسجلت بالغلط</div></div>
+        </div>
+        <ul class="list" id="meals"></ul>
+      </div>
+      <div class="foot">الأرقام تقديرية وتقدر تعدلها من الإعدادات</div>
+    </section>
+
+    <section id="tab-gym" hidden>
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#fee2e2;color:#dc2626">🏋️</span>
+          <div style="flex:1"><h2>تمرين النهاردة</h2><div class="hint">علّم على اللي خلصته</div></div>
+        </div>
+        <div id="workouts"></div>
+        <div class="row" style="margin-top:6px">
+          <input class="txt" id="woMin" type="number" inputmode="numeric" placeholder="دقايق التمرين">
+          <button class="btn small" id="woSave">حفظ التمرين</button>
+        </div>
+        <div class="hint" id="woHint" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#eaf5ee;color:#15803d">🗓️</span>
+          <div style="flex:1"><h2>آخر ٧ أيام</h2><div class="hint">روحت الجيم ولا لأ</div></div>
+        </div>
+        <ul class="list" id="woHist"></ul>
+      </div>
+      <div class="foot">الخطة ٤ أيام في الجيم + مشي</div>
+    </section>
+
+    <section id="tab-progress" hidden>
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#e0f2fe;color:#0369a1">📉</span>
+          <div style="flex:1"><h2>الوزن</h2><div class="hint">كل نقطة يوم سجلت فيه</div></div>
+        </div>
+        <svg id="chart" viewBox="0 0 320 140" style="width:100%;height:auto"></svg>
+        <div class="grid2" style="margin-top:10px" id="wstats"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#fef3c7;color:#b45309">🧮</span>
+          <div style="flex:1"><h2>أرقامك</h2><div class="hint">آخر ٧ أيام</div></div>
+        </div>
+        <div class="grid2" id="stats"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <span class="ico" style="background:#f1f5f9;color:#475569">⚙️</span>
+          <div style="flex:1"><h2>الإعدادات</h2><div class="hint">غيّر أهدافك براحتك</div></div>
+        </div>
+        <div class="row" style="margin-bottom:8px"><input class="txt" id="sKcal" type="number" placeholder="هدف السعرات"><button class="btn small" data-set="kcal">حفظ</button></div>
+        <div class="row" style="margin-bottom:8px"><input class="txt" id="sProt" type="number" placeholder="هدف البروتين (جم)"><button class="btn small" data-set="protein">حفظ</button></div>
+        <div class="row"><input class="txt" id="sTarget" type="number" placeholder="وزن الهدف"><button class="btn small" data-set="target">حفظ</button></div>
+        <button class="btn ghost small" id="bk" style="margin-top:12px">طلّع نسخة من بياناتي</button>
+        <textarea id="bkT" placeholder="النسخة هتظهر هنا. الصق نسخة قديمة واضغط استعادة." style="margin-top:8px"></textarea>
+        <button class="btn small" id="bkR" style="margin-top:8px">استعادة</button>
+        <button class="btn ghost small" id="reset" style="margin-top:8px;background:#fdecec;color:#b91c1c">امسح كل حاجة وابدأ من الأول</button>
+      </div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس</div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="on" data-tab-btn="today"><i>🍽️</i>النهاردة</button>
+    <button data-tab-btn="gym"><i>🏋️</i>التمارين</button>
+    <button data-tab-btn="progress"><i>📉</i>التقدم</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="myfitplan.v2";
+  var S={days:{},set:{kcal:2000,protein:150,target:77.4,h:176}};
+  var FOODS=[
+    ["ساندوتش جبنة",300,12],["ساندوتش فراخ",400,25],["ساندوتش تونة",320,20],
+    ["جبنة قريش",120,14],["جبنة بيضا",120,7],["جبنة رومي",110,7],["جبنة",110,7],
+    ["بيضة",78,6],["بيض",78,6],["فول",250,15],["طعمية",60,2],["فلافل",60,2],
+    ["عيش بلدي",220,8],["عيش",220,8],["رغيف",220,8],["فينو",150,5],["توست",70,3],
+    ["فراخ",250,45],["دجاج",250,45],["صدور",250,45],["لحمة",350,35],["لحم",350,35],
+    ["كبدة",300,25],["بانيه",350,30],["شاورما",450,30],["برجر",500,25],["بيتزا",280,12],
+    ["رز",200,4],["أرز",200,4],["مكرونة",350,10],["كشري",700,20],["محشي",250,6],
+    ["ملوخية",200,6],["لوبيا",220,10],["فاصوليا",200,9],["بسلة",200,8],
+    ["بطاطس",320,4],["شيبسي",300,3],["سلطة",80,2],["خضار",120,4],["فطير",400,10],
+    ["زبادي",100,6],["يوغرت",100,6],["لبن",150,8],["حليب",150,8],
+    ["موز",105,1],["تفاح",95,0],["برتقان",60,1],["برتقال",60,1],["عصير",110,2],
+    ["شاي",60,0],["قهوة",80,4],["نسكافيه",90,2],["شوكولاتة",150,2],["شيكولاتة",150,2],
+    ["مكسرات",170,6],["لوز",170,6],["بسبوسة",300,4],["كنافة",350,6],["حلاوة",300,4],
+    ["ايس كريم",200,3],["مياه",0,0],["ماء",0,0]
+  ].sort(function(a,b){return b[0].length-a[0].length;});
+  var CHIPS=["2 بيضة","فول وطعمية","رغيف عيش","جبنة قريش","فراخ ورز","كوب لبن","قهوة","موز","مياه 2"];
+  var WO=[
+    {id:"A",name:"صدر وترايسبس",ex:["بنش برس 4×8","دمبل مائل 3×10","كابل كروس 3×12","ديبس 3×12","ترايسبس حبل 3×12"]},
+    {id:"B",name:"ظهر وبايسبس",ex:["سحب علوي 4×8","سحب أرضي 3×10","سحب بار 3×8","بايسبس بار 3×10","هامر 3×12"]},
+    {id:"C",name:"رجل",ex:["سكوات 4×8","دفع أرجل 4×10","رجل خلفي 3×12","سمانة 4×15","بطن 3×20"]},
+    {id:"D",name:"كتف وبطن",ex:["كتف دمبل 4×10","رفرفة جانبية 3×15","كتف أمامي 3×12","كرانش 3×20","بلانك 3×30ث"]}
+  ];
+  function $(id){return document.getElementById(id);}
+  function pad(n){return (n<10?"0":"")+n;}
+  function keyOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  function todayKey(){return keyOf(new Date());}
+  function agoKey(n){var d=new Date();d.setDate(d.getDate()-n);return keyOf(d);}
+  function blank(){return {meals:[],water:0,w:null,wo:null,woMin:null};}
+  function day(k){k=k||todayKey(); if(!S.days[k]) S.days[k]=blank(); var d=S.days[k]; if(!d.meals)d.meals=[]; return d;}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("مش قادر أحفظ على المتصفح ده");}}
+  function load(){try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.days){S=o; if(!S.set)S.set={kcal:2000,protein:150,target:77.4,h:176};}}}catch(e){}}
+  var tt=null;
+  function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},2600);}
+  function totals(d){var k=0,p=0;(d.meals||[]).forEach(function(m){k+=m.k;p+=m.p;});return {k:k,p:p};}
+  function weekday(k){var p=k.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return ["الأحد","الاتنين","التلاتا","الأربعا","الخميس","الجمعة","السبت"][d.getDay()];}
+  function longDate(d){var m=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];return weekday(keyOf(d))+" "+d.getDate()+" "+m[d.getMonth()];}
+  function arDigits(s){return s.replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);});}
+  function parseSay(text){
+    var t=" "+arDigits(text).replace(/[،,\.\n]/g," ")+" ";
+    var out=[];
+    FOODS.forEach(function(f){
+      var kw=f[0]; var idx=t.indexOf(kw);
+      if(idx<0) return;
+      var before=t.slice(Math.max(0,idx-4),idx);
+      var m=before.match(/(\d+(\.\d+)?)\s*$/);
+      var q=m?parseFloat(m[1]):1; if(!q||q<=0) q=1;
+      if(q>20) q=1;
+      out.push({n:(q>1?q+" ":"")+kw,k:Math.round(f[1]*q),p:Math.round(f[2]*q),q:q,water:(kw==="مياه"||kw==="ماء")});
+    });
+    // drop items whose keyword is contained in a longer matched keyword
+    var kept=[];
+    out.forEach(function(o){
+      var dup=out.some(function(x){return x!==o && x.n.indexOf(o.n.replace(/^\d+(\.\d+)?\s*/,""))>=0 && x.n.length>o.n.length;});
+      if(!dup) kept.push(o);
+    });
+    return kept;
+  }
+
+  function renderToday(){
+    var d=day(); var tot=totals(d);
+    var target=S.set.kcal||2000, ptarget=S.set.protein||150;
+    var left=Math.max(0,target-tot.k);
+    $("kcalLeft").textContent=left;
+    var pct=Math.min(100,Math.round(tot.k/target*100));
+    $("ringFg").style.strokeDashoffset=String(264-(264*pct/100));
+    $("hKcal").textContent=tot.k; $("hProt").textContent=tot.p; $("hWater").textContent=d.water||0;
+    $("kcalTxt").textContent=tot.k+" / "+target;
+    $("protTxt").textContent=tot.p+" / "+ptarget+" جم";
+    $("kcalBar").style.width=Math.min(100,Math.round(tot.k/target*100))+"%";
+    $("protBar").style.width=Math.min(100,Math.round(tot.p/ptarget*100))+"%";
+    $("todayHint").textContent="الهدف "+target+" سعرة و"+ptarget+" جرام بروتين";
+    var dr=$("drops"); dr.innerHTML="";
+    for(var w=1;w<=8;w++){(function(w){var b=document.createElement("button");b.className="drop"+((d.water||0)>=w?" on":"");b.textContent="💧";b.onclick=function(){d.water=(d.water===w?w-1:w);save();renderToday();};dr.appendChild(b);})(w);}
+    var ml=$("meals"); ml.innerHTML="";
+    if(!d.meals.length) ml.innerHTML='<div class="empty">لسه مسجلتش أكل النهاردة</div>';
+    d.meals.forEach(function(m,i){
+      var li=document.createElement("li");
+      li.innerHTML='<div class="name">'+m.n+'</div><div class="val">'+m.k+' سعرة · '+m.p+' جم</div>';
+      var del=document.createElement("button"); del.className="del"; del.textContent="✕";
+      del.onclick=function(){d.meals.splice(i,1);save();renderToday();renderProgress();};
+      li.appendChild(del); ml.appendChild(li);
+    });
+    $("wIn").value=(d.w?d.w:"");
+    var lastW=null,lastK=null;
+    Object.keys(S.days).forEach(function(k){var dd=S.days[k]; if(dd.w){ if(!lastK||k>lastK){lastK=k;lastW=dd.w;} }});
+    $("wLast").textContent=lastW?("آخر وزن مسجل: "+lastW+" كجم"+(lastK&&lastK!==todayKey()?" ("+lastK+")":"")):"لسه مفيش وزن مسجل";
+  }
+
+  function renderChips(){
+    var c=$("chips"); c.innerHTML="";
+    CHIPS.forEach(function(txt){
+      var b=document.createElement("button"); b.className="chip"; b.textContent=txt;
+      b.onclick=function(){ $("say").value = ($("say").value? $("say").value+"، ":"") + txt; };
+      c.appendChild(b);
+    });
+  }
+
+  function renderGym(){
+    var d=day();
+    var box=$("workouts"); box.innerHTML="";
+    WO.forEach(function(w){
+      var div=document.createElement("div");
+      var isOn = d.wo && d.wo.id===w.id;
+      div.className="wo"+(isOn?" on":"");
+      var h=document.createElement("h3"); h.textContent=w.name; div.appendChild(h);
+      w.ex.forEach(function(ex){
+        var row=document.createElement("div"); row.className="ex";
+        var done = isOn && d.wo.ex && d.wo.ex.indexOf(ex)>=0;
+        var t=document.createElement("button"); t.className="tick"+(done?" on":""); t.textContent="✓";
+        t.onclick=function(){
+          if(!d.wo || d.wo.id!==w.id) d.wo={id:w.id,ex:[]};
+          var i=d.wo.ex.indexOf(ex);
+          if(i>=0) d.wo.ex.splice(i,1); else d.wo.ex.push(ex);
+          save(); renderGym();
+        };
+        var s=document.createElement("span"); s.textContent=ex;
+        row.appendChild(t); row.appendChild(s); div.appendChild(row);
+      });
+      box.appendChild(div);
+    });
+    $("woMin").value = d.woMin||"";
+    var done = d.wo && d.wo.ex ? d.wo.ex.length : 0;
+    $("woHint").textContent = d.wo ? ("النهاردة: "+WO.filter(function(w){return w.id===d.wo.id;})[0].name+" — خلصت "+done+" تمرين"+(d.woMin?" في "+d.woMin+" دقيقة":"")) : "لسه مختارتش تمرين النهاردة";
+    var hist=$("woHist"); hist.innerHTML="";
+    for(var i=0;i<7;i++){
+      var k=agoKey(i), dd=S.days[k];
+      var li=document.createElement("li");
+      var name="—", val="مفيش تمرين";
+      if(dd&&dd.wo){ var wn=WO.filter(function(w){return w.id===dd.wo.id;})[0]; name=wn?wn.name:"تمرين"; val=(dd.wo.ex?dd.wo.ex.length:0)+" تمرين"+(dd.woMin?" · "+dd.woMin+" د":""); }
+      li.innerHTML='<div class="name">'+(i===0?"النهاردة":weekday(k))+'</div><div class="val">'+(dd&&dd.wo?name+" — "+val:val)+'</div>';
+      hist.appendChild(li);
+    }
+  }
+
+  function renderProgress(){
+    // chart
+    var pts=[]; var keys=Object.keys(S.days).sort();
+    keys.forEach(function(k){ var w=S.days[k].w; if(w) pts.push({k:k,w:w}); });
+    var svg=$("chart"); svg.innerHTML="";
+    if(pts.length>=2){
+      var min=Math.min.apply(null,pts.map(function(p){return p.w;}));
+      var max=Math.max.apply(null,pts.map(function(p){return p.w;}));
+      if(max-min<1) max=min+1;
+      var W=320,H=140,pad=14;
+      var coords=pts.map(function(p,i){
+        var x=pad+(W-2*pad)*(i/(pts.length-1));
+        var y=H-pad-(H-2*pad)*((p.w-min)/(max-min));
+        return [x,y];
+      });
+      var poly=coords.map(function(c){return c[0].toFixed(1)+","+c[1].toFixed(1);}).join(" ");
+      var ns="http://www.w3.org/2000/svg";
+      var line=document.createElementNS(ns,"polyline");
+      line.setAttribute("points",poly); line.setAttribute("fill","none"); line.setAttribute("stroke","#15803d"); line.setAttribute("stroke-width","3"); line.setAttribute("stroke-linejoin","round");
+      svg.appendChild(line);
+      coords.forEach(function(c){var ci=document.createElementNS(ns,"circle");ci.setAttribute("cx",c[0]);ci.setAttribute("cy",c[1]);ci.setAttribute("r","3.5");ci.setAttribute("fill","#22c55e");svg.appendChild(ci);});
+      var t1=document.createElementNS(ns,"text"); t1.setAttribute("x","6"); t1.setAttribute("y","14"); t1.setAttribute("font-size","11"); t1.setAttribute("fill","#6b8474"); t1.textContent=max+" كجم"; svg.appendChild(t1);
+      var t2=document.createElementNS(ns,"text"); t2.setAttribute("x","6"); t2.setAttribute("y","134"); t2.setAttribute("font-size","11"); t2.setAttribute("fill","#6b8474"); t2.textContent=min+" كجم"; svg.appendChild(t2);
+    } else {
+      svg.innerHTML='<text x="160" y="72" text-anchor="middle" font-size="12" fill="#6b8474">سجّل وزنك يومين على الأقل عشان تشوف الخط</text>';
+    }
+    var first=pts.length?pts[0].w:null, last=pts.length?pts[pts.length-1].w:null;
+    var ws=$("wstats"); ws.innerHTML="";
+    function st(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';}
+    ws.innerHTML = st(last?last+" كجم":"—","الوزن الحالي") +
+      st(first&&last?((last-first)<=0? (Math.round((first-last)*10)/10)+" كجم نزول" : "+"+(Math.round((last-first)*10)/10)+" كجم") : "—","الفرق من أول تسجيل") +
+      st(S.set.target+" كجم","وزن الهدف") +
+      st(pts.length+" يوم","أيام مسجل فيها وزن");
+    var kc=0,n=0,gym=0,prot=0;
+    for(var i=0;i<7;i++){var k=agoKey(i),dd=S.days[k]; if(!dd) continue; var t=totals(dd); if(t.k>0){kc+=t.k;prot+=t.p;n++;} if(dd.wo) gym++;}
+    var stats=$("stats"); stats.innerHTML="";
+    stats.innerHTML = st(n?Math.round(kc/n):"—","متوسط السعرات") +
+      st(n?Math.round(prot/n):"—","متوسط البروتين") +
+      st(gym+" يوم","جيم آخر ٧ أيام") +
+      st(S.set.kcal+" / "+S.set.protein,"هدفك الحالي");
+    $("sKcal").value=S.set.kcal; $("sProt").value=S.set.protein; $("sTarget").value=S.set.target;
+  }
+
+  function showTab(name){
+    ["today","gym","progress"].forEach(function(t){ $("tab-"+t).hidden=(t!==name); });
+    var b=document.querySelectorAll("nav button");
+    for(var i=0;i<b.length;i++){ b[i].className=(b[i].getAttribute("data-tab-btn")===name)?"on":""; }
+    if(name==="gym") renderGym();
+    if(name==="progress") renderProgress();
+    window.scrollTo(0,0);
+  }
+
+  function bind(){
+    var b=document.querySelectorAll("nav button");
+    for(var i=0;i<b.length;i++){ b[i].onclick=function(){ showTab(this.getAttribute("data-tab-btn")); }; }
+    $("sayBtn").onclick=function(){
+      var v=$("say").value.trim();
+      if(!v){ toast("اكتب أكلت إيه الأول"); return; }
+      var items=parseSay(v);
+      if(!items.length){ toast("معرفتش أفهم الأكل. جرّب تكتب اسم الأكل لوحده، مثلاً: فول وبيض"); return; }
+      var d=day(), added=0, kc=0;
+      items.forEach(function(it){
+        if(it.water){ d.water=Math.min(8,(d.water||0)+ (it.q>1?it.q:1)); return; }
+        d.meals.push({n:it.n,k:it.k,p:it.p}); added++; kc+=it.k;
+      });
+      save(); $("say").value=""; renderToday(); renderProgress();
+      toast(added?("اتسجل: "+added+" حاجة · "+kc+" سعرة"):"المياه اتسجلت");
+    };
+    $("wSave").onclick=function(){
+      var v=parseFloat($("wIn").value);
+      if(!v||v<30||v>300){ toast("اكتب وزن صح بالكيلو"); return; }
+      day().w=v; save(); renderToday(); renderProgress(); toast("اتسجل الوزن: "+v+" كجم");
+    };
+    $("woSave").onclick=function(){
+      var d=day();
+      if(!d.wo||!d.wo.ex||!d.wo.ex.length){ toast("علّم على تمرين واحد على الأقل"); return; }
+      var m=parseInt($("woMin").value,10);
+      d.woMin = (m>0? m : null);
+      save(); renderGym(); toast("التمرين اتسجل");
+    };
+    document.querySelectorAll("[data-set]").forEach(function(btn){
+      btn.onclick=function(){
+        var k=this.getAttribute("data-set");
+        var map={kcal:"sKcal",protein:"sProt",target:"sTarget"};
+        var v=parseFloat($(map[k]).value);
+        if(!v||v<=0){ toast("اكتب رقم صح"); return; }
+        S.set[k]=v; save(); renderToday(); renderProgress(); toast("اتحفظ");
+      };
+    });
+    $("bk").onclick=function(){ $("bkT").value=JSON.stringify(S); $("bkT").select(); toast("النسخة ظهرت تحت، انسخها واحفظها"); };
+    $("bkR").onclick=function(){
+      var v=$("bkT").value.trim(); if(!v){ toast("الصق النسخة الأول"); return; }
+      try{ var o=JSON.parse(v); if(!o||!o.days) throw 0; S=o; if(!S.set)S.set={kcal:2000,protein:150,target:77.4,h:176}; save(); renderToday(); renderGym(); renderProgress(); toast("اترجعت البيانات"); }
+      catch(e){ toast("النسخة مش صحيحة"); }
+    };
+    $("reset").onclick=function(){
+      if(!confirm("هتمسح كل حاجة مسجلها. متأكد؟")) return;
+      S={days:{},set:{kcal:2000,protein:150,target:77.4,h:176}}; save();
+      renderToday(); renderGym(); renderProgress(); toast("اتمسح كله، بداية جديدة");
+    };
+  }
+
+  function greet(){
+    var h=new Date().getHours();
+    var g = h<5 ? "سهران لسه يا ياسين؟" : h<12 ? "صباح الخير يا ياسين" : h<18 ? "نهارك سعيد يا ياسين" : "مساء الخير يا ياسين";
+    $("greet").textContent=g;
+    $("hdate").textContent=longDate(new Date());
+  }
+
+  load(); greet(); renderChips(); bind(); renderToday();
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden){ greet(); renderToday(); } });
+})();
+</script>
+</body>
+</html>
