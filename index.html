@@ -220,7 +220,7 @@
   var KEY="myfitplan.v2";
   var S={days:{},set:{kcal:2000,protein:150,target:77.4,h:176}};
   var FOODS=[
-    ["ساندوتش جبنة",300,12],["ساندوتش فراخ",400,25],["ساندوتش تونة",320,20],
+    ["ساندوتش جبنة",300,12],["ساندوتش فراخ",400,25],
     ["جبنة قريش",120,14],["جبنة بيضا",120,7],["جبنة رومي",110,7],["جبنة",110,7],
     ["بيضة",78,6],["بيض",78,6],["فول",250,15],["طعمية",60,2],["فلافل",60,2],
     ["عيش بلدي",220,8],["عيش",220,8],["رغيف",220,8],["فينو",150,5],["توست",70,3],
@@ -257,25 +257,39 @@
   function weekday(k){var p=k.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return ["الأحد","الاتنين","التلاتا","الأربعا","الخميس","الجمعة","السبت"][d.getDay()];}
   function longDate(d){var m=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];return weekday(keyOf(d))+" "+d.getDate()+" "+m[d.getMonth()];}
   function arDigits(s){return s.replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);});}
+  var UNITS={"رغيف":1,"كوب":1,"طبق":1,"قطعة":1,"ساندوتش":1,"حفنة":1,"كوباية":1};
   function parseSay(text){
     var t=" "+arDigits(text).replace(/[،,\.\n]/g," ")+" ";
-    var out=[];
+    var hits=[];
     FOODS.forEach(function(f){
-      var kw=f[0]; var idx=t.indexOf(kw);
-      if(idx<0) return;
-      var before=t.slice(Math.max(0,idx-4),idx);
-      var m=before.match(/(\d+(\.\d+)?)\s*$/);
-      var q=m?parseFloat(m[1]):1; if(!q||q<=0) q=1;
-      if(q>20) q=1;
-      out.push({n:(q>1?q+" ":"")+kw,k:Math.round(f[1]*q),p:Math.round(f[2]*q),q:q,water:(kw==="مياه"||kw==="ماء")});
+      var kw=f[0], from=0, i;
+      while((i=t.indexOf(kw,from))>=0){
+        var before=t.slice(Math.max(0,i-4),i);
+        var m=before.match(/(\d+(\.\d+)?)\s*$/);
+        var q=m?parseFloat(m[1]):1; if(!q||q<=0)q=1; if(q>20)q=1;
+        hits.push({kw:kw,i:i,len:kw.length,q:q,k:f[1],p:f[2]});
+        from=i+kw.length;
+      }
     });
-    // drop items whose keyword is contained in a longer matched keyword
+    hits.sort(function(a,b){ return a.i-b.i || b.len-a.len; });
     var kept=[];
-    out.forEach(function(o){
-      var dup=out.some(function(x){return x!==o && x.n.indexOf(o.n.replace(/^\d+(\.\d+)?\s*/,""))>=0 && x.n.length>o.n.length;});
-      if(!dup) kept.push(o);
+    hits.forEach(function(h){
+      var clash=kept.some(function(k){ return h.i < k.i+k.len && k.i < h.i+h.len; });
+      if(!clash) kept.push(h);
     });
-    return kept;
+    var merged=[];
+    for(var i=0;i<kept.length;i++){
+      var h=kept[i];
+      if(UNITS[h.kw] && kept[i+1] && (kept[i+1].i - (h.i+h.len)) <= 2){
+        kept[i+1].q = kept[i+1].q * h.q;
+        continue;
+      }
+      merged.push(h);
+    }
+    return merged.map(function(h){
+      var label=(h.q>1?h.q+" ":"")+h.kw;
+      return {n:label,k:Math.round(h.k*h.q),p:Math.round(h.p*h.q),q:h.q,water:(h.kw==="مياه"||h.kw==="ماء")};
+    });
   }
 
   function renderToday(){
