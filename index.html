@@ -253,9 +253,17 @@
   function todayKey(){return keyOf(new Date());}
   function agoKey(n){var d=new Date();d.setDate(d.getDate()-n);return keyOf(d);}
   function blank(){return {meals:[],water:0,w:null,wo:null,woMin:null};}
-  function day(k){k=k||todayKey(); if(!S.days[k]) S.days[k]=blank(); var d=S.days[k]; if(!d.meals)d.meals=[]; return d;}
+  function fixDay(d){
+    if(!d) return blank();
+    var b=blank();
+    for(var k in b){ if(d[k]===undefined || d[k]===null) d[k]=b[k]; }
+    if(!Array.isArray(d.meals)) d.meals=[];
+    return d;
+  }
+  function day(k){k=k||todayKey(); if(!S.days[k]) S.days[k]=blank(); return fixDay(S.days[k]);}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("مش قادر أحفظ على المتصفح ده");}}
   function load(){try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.days){S=o; if(!S.set)S.set={kcal:2000,protein:150,target:77.4,h:176};}}}catch(e){}}
+    try{ if(S&&S.days){ for(var kk in S.days){ S.days[kk]=fixDay(S.days[kk]); } } }catch(e){}
   var tt=null;
   function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},2600);}
   function totals(d){var k=0,p=0;(d.meals||[]).forEach(function(m){k+=m.k;p+=m.p;});return {k:k,p:p};}
