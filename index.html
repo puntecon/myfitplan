@@ -336,17 +336,18 @@
     var box=$("workouts"); box.innerHTML="";
     WO.forEach(function(w){
       var div=document.createElement("div");
-      var isOn = d.wo && d.wo.id===w.id;
+      var isOn = false; if(d.wo&&d.wo.ex){ d.wo.ex.forEach(function(k){ if(k.indexOf(w.name+" — ")===0) isOn=true; }); }
       div.className="wo"+(isOn?" on":"");
       var h=document.createElement("h3"); h.textContent=w.name; div.appendChild(h);
       w.ex.forEach(function(ex){
         var row=document.createElement("div"); row.className="ex";
-        var done = isOn && d.wo.ex && d.wo.ex.indexOf(ex)>=0;
+        var done = d.wo && d.wo.ex && d.wo.ex.indexOf(w.name+" — "+ex)>=0;
         var t=document.createElement("button"); t.className="tick"+(done?" on":""); t.textContent="✓";
         t.onclick=function(){
-          if(!d.wo || d.wo.id!==w.id) d.wo={id:w.id,ex:[]};
-          var i=d.wo.ex.indexOf(ex);
-          if(i>=0) d.wo.ex.splice(i,1); else d.wo.ex.push(ex);
+          if(!d.wo || !d.wo.ex) d.wo={ex:[]};
+          var key=w.name+" — "+ex;
+          var i=d.wo.ex.indexOf(key);
+          if(i>=0) d.wo.ex.splice(i,1); else d.wo.ex.push(key);
           save(); renderGym();
         };
         var s=document.createElement("span"); s.textContent=ex;
@@ -356,13 +357,13 @@
     });
     $("woMin").value = d.woMin||"";
     var done = d.wo && d.wo.ex ? d.wo.ex.length : 0;
-    $("woHint").textContent = d.wo ? ("النهاردة: "+WO.filter(function(w){return w.id===d.wo.id;})[0].name+" — خلصت "+done+" تمرين"+(d.woMin?" في "+d.woMin+" دقيقة":"")) : "لسه مختارتش تمرين النهاردة";
+    $("woHint").textContent = done ? ("خلصت "+done+" تمرين"+(d.woMin?" في "+d.woMin+" دقيقة":"")) : "لسه مختارتش تمرين النهاردة";
     var hist=$("woHist"); hist.innerHTML="";
     for(var i=0;i<7;i++){
       var k=agoKey(i), dd=S.days[k];
       var li=document.createElement("li");
       var name="—", val="مفيش تمرين";
-      if(dd&&dd.wo){ var wn=WO.filter(function(w){return w.id===dd.wo.id;})[0]; name=wn?wn.name:"تمرين"; val=(dd.wo.ex?dd.wo.ex.length:0)+" تمرين"+(dd.woMin?" · "+dd.woMin+" د":""); }
+      if(dd&&dd.wo&&dd.wo.ex&&dd.wo.ex.length){ var names=[]; dd.wo.ex.forEach(function(k){ var n=k.split(" — ")[0]; if(names.indexOf(n)<0) names.push(n); }); name=names.join(" + "); val=dd.wo.ex.length+" تمرين"+(dd.woMin?" · "+dd.woMin+" د":""); }
       li.innerHTML='<div class="name">'+(i===0?"النهاردة":weekday(k))+'</div><div class="val">'+(dd&&dd.wo?name+" — "+val:val)+'</div>';
       hist.appendChild(li);
     }
